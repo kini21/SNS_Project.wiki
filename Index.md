@@ -10,9 +10,9 @@
 2.2 팔로우(follow) //유저 테이블과 연결
 > PK from_유저번호(from_uid / int), to_유저번호(to_uid / int)
 2.3 포스트(Post)
-> PK 포스트번호(pid/ int), 컨텐츠(contents/ str 100), FK 유저번호(user_uid/ int) 
-2.4 댓글(reply) //포스트 테이블와 연결
-> PK 댓글번호(rid / int), FK 포스트번호(post_pid / int), FK 댓글단유저번호(rp_user_uid / int), 컨텐츠(contents / str 50), 날짜(date / date)
+> PK 포스트번호(pid/ int), 컨텐츠(contents/ str 100), FK 유저번호(user_uid/ int), 날짜(pdate / date) 
+2.4 댓글(reply) //포스트 테이블과 연결
+> PK 댓글번호(rid / int), FK 포스트번호(post_pid / int), FK 댓글단유저번호(rp_user_uid / int), 컨텐츠(contents / str 50), 날짜(rdate / date)
 2.5 쪽지(Message) //유저테이블과 연결
 > PK 쪽지번호(mid / int), FK from_유저번호(from_uid / int) FK to_유저번호(to_uid / int), 컨텐츠(contents / str 50), 날짜(date / date), 체크(check / boolean)
 2.6 알림(alarm) //유저 테이블과 댓글 테이블을 연결
