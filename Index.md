@@ -8,7 +8,7 @@
 <pre><code>2.1 유저(Users)
 > PK 유저번호(uid / int auto_increment), 로그인ID(loginid / str 20), 비밀번호(password/ str 20), 이메일(email / str 30), 닉네임(nick / str 20)
 2.2 팔로우(follow) //유저 테이블과 연결
-> PK from_유저번호(from_uid / int), to_유저번호(to_uid / int)
+> from_유저번호(from_uid / int not null), to_유저번호(to_uid / int not null)
 2.3 포스트(Post)
 > PK 포스트번호(pid/ int), 컨텐츠(contents/ str 100), FK 유저번호(user_uid/ int), 날짜(pdate / date) 
 2.4 댓글(reply) //포스트 테이블과 연결
