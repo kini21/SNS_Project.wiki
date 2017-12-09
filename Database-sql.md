@@ -70,7 +70,7 @@ flush privileges; </code></pre><br>
            to_uid int, -- to_유저번호
            contents varchar(50), -- 쪽지컨텐츠
            date default current_timestamp, -- 날짜
-           check int(1), -- 체크
+           checking tinyint(1), -- 체크
            primary key(mid),
            foreign key(from_uid) references users(uid),
            foreign key(to_uid) references users(uid)
@@ -84,7 +84,7 @@ flush privileges; </code></pre><br>
           to_uid int, -- to_유저번호
           alarm_rid int, -- 댓글번호
           division int(5), -- 구분
-          check int(1), -- 체크
+          checking tinyint(1), -- 체크
           aid primary key,
           foreign key(to_uid) references users(uid),
           foreign key(alarm_rid) references reply(rid)
