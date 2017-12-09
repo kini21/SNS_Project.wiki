@@ -85,7 +85,7 @@ flush privileges; </code></pre><br>
           alarm_rid int, -- 댓글번호
           division int(5), -- 구분
           checking tinyint(1), -- 체크
-          aid primary key,
+          primary key(aid),
           foreign key(to_uid) references users(uid),
           foreign key(alarm_rid) references reply(rid)
           );
