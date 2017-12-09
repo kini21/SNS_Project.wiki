@@ -19,31 +19,32 @@ flush privileges; </code></pre><br>
 <br>
 
 *2.1 Users 테이블*
-<pre><code>Create table Users( 
-           uid int primary key, 
-           loginid varchar(20), 
-           password varchar(20), 
-           email varchar(20), 
-           nick varchar(20)
+<pre><code>create or replace table users( -- 유저 테이블 
+           uid int primary key, -- 유저번호
+           loginid varchar(20), -- 로그인ID
+           password varchar(20), -- 비밀번호
+           email varchar(20), -- 이메일
+           nick varchar(20) -- 닉네임
            );
 </code></pre>
 <br>
 
 *2.2 follow 테이블*
-<pre><code>Create table follow(
-           from_uid int not null, 
-           to_uid int not null,
-           foreign key(from_uid) references users(uid),
+<pre><code>create or replace table follow( -- 팔로우
+           from_uid int not null, -- from_유저번호
+           to_uid int not null, -- to_유저번호
+           foreign key(from_uid) references users(uid), 
            foreign key(to_uid) references users(uid)
            );
 </code></pre>
 <br>
+
 *2.3 Post 테이블*
-<pre><code>Create table Post(
-           pid int primary key, 
-           contents varchar(100), 
-           user_uid int,
-           pdate date default current_timestamp,
+<pre><code>create or replace table post( -- 포스트 테이블
+           pid int primary key, -- 포스트 번호
+           contents varchar(100), -- 컨텐츠
+           user_uid int, -- 유저번호
+           pdate date default current_timestamp, -- 날짜
            foreign key(user_uid) references users(uid)
            );
 </code></pre>
@@ -63,7 +64,7 @@ flush privileges; </code></pre><br>
 </code></pre>
 <br>
 
-*2.5 message 테이블*
+*2.5 Message 테이블*
 <pre><code>create or replace table message ( -- 쪽지 테이블
            mid int, -- 쪽지 번호
            from_uid int, -- from_유저번호
