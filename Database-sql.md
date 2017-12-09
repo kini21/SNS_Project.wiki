@@ -48,7 +48,7 @@ flush privileges; </code></pre><br>
 <br>
 
 *2.6 Alarm 테이블*
-<pre><code>create or replace table Alarm ( -- 알림 테이블
+<pre><code>create or replace table alarm ( -- 알림 테이블
           aid int, -- 알림 번호
           to_uid int, -- to_유저번호
           alarm_rid int, -- 댓글번호
@@ -57,5 +57,5 @@ flush privileges; </code></pre><br>
           aid primary key,
           foreign key(to_uid) references users(uid),
           foreign key(alarm_rid) references reply(rid)
-           );
+          );
 </code></pre>  
