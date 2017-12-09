@@ -20,7 +20,7 @@ flush privileges; </code></pre><br>
 
 *2.1 Users 테이블*
 <pre><code>Create table Users( 
-           uid int not null primary key, 
+           uid int primary key, 
            loginid varchar(20), 
            password varchar(20), 
            email varchar(20), 
