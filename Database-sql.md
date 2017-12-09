@@ -14,7 +14,7 @@ REVOKE ALL PRIVILEGES ON snspro.* FROM username@localhost;
 
 flush privileges; </code></pre><br>
 
-*2. Management 데이터베이스*
+*2. snspro 데이터베이스*
 <pre><code>create database snspro;</code></pre>
 <br>
 
