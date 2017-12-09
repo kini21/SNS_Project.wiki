@@ -20,7 +20,7 @@ flush privileges; </code></pre><br>
 
 *2.1 Users 테이블*
 <pre><code>Create table Users( 
-           uid int not null auto_increment primary key, 
+           uid int not null primary key, 
            loginid varchar(20), 
            password varchar(20), 
            email varchar(20), 
@@ -32,9 +32,8 @@ flush privileges; </code></pre><br>
 *2.2 follow 테이블*
 <pre><code>Create table follow(
            from_uid int not null, 
-           to_uid int not null, 
-           constraint fkfk 
-           foreign key(from_uid) references users(uid)
+           to_uid int not null,
+           foreign key(from_uid) references users(uid),
            foreign key(to_uid) references users(uid)
            );
 </code></pre>
@@ -44,7 +43,7 @@ flush privileges; </code></pre><br>
            pid int not null primary key, 
            contents varchar(100), 
            user_uid int,
-           pdate date default current_timestamp); 
+           pdate date current_timestamp(),
            foreign key(user_uid) references users(uid)
            );
 </code></pre>
