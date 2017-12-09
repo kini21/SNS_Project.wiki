@@ -57,7 +57,7 @@ flush privileges; </code></pre><br>
            contents varchar(50), -- 댓글컨텐츠
            rdate date default current_timestamp, -- 날짜
            primary key(rid),
-           foreign key(post_pid) references post(pid)
+           foreign key(post_pid) references post(pid),
            foreign key(rp_user_uid) references users(uid)
            );
 </code></pre>
