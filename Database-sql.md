@@ -43,7 +43,7 @@ flush privileges; </code></pre><br>
            pid int primary key, 
            contents varchar(100), 
            user_uid int,
-           pdate date current_timestamp(),
+           pdate date default current_timestamp,
            foreign key(user_uid) references users(uid)
            );
 </code></pre>
