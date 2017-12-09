@@ -55,7 +55,7 @@ flush privileges; </code></pre><br>
            post_pid int, -- 포스트 번호
            rp_user_uid int, -- 댓글단유저번호
            contents varchar(50), -- 댓글컨텐츠
-           rdate date current_timestamp(), -- 날짜
+           rdate date default current_timestamp, -- 날짜
            primary key(rid),
            foreign key(post_pid) references post(pid)
            foreign key(rp_user_uid) references users(uid)
@@ -69,7 +69,7 @@ flush privileges; </code></pre><br>
            from_uid int, -- from_유저번호
            to_uid int, -- to_유저번호
            contents varchar(50), -- 쪽지컨텐츠
-           date current_timestamp(), -- 날짜
+           date default current_timestamp, -- 날짜
            check tinyint(1), -- 체크
            primary key(mid),
            foreign key(from_uid) references users(uid),
