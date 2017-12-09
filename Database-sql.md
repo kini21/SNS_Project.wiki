@@ -18,6 +18,38 @@ flush privileges; </code></pre><br>
 <pre><code>create database snspro;</code></pre>
 <br>
 
+*2.1 Users 테이블*
+<pre><code>Create table Users( 
+           uid int not null auto_increment primary key, 
+           loginid varchar(20), 
+           password varchar(20), 
+           email varchar(20), 
+           nick varchar(20)
+           );
+</code></pre>
+<br>
+
+*2.2 follow 테이블*
+<pre><code>Create table follow(
+           from_uid int not null, 
+           to_uid int not null, 
+           constraint fkfk 
+           foreign key(from_uid) references users(uid)
+           foreign key(to_uid) references users(uid)
+           );
+</code></pre>
+<br>
+*2.3 Post 테이블*
+<pre><code>Create table Post(
+           pid int not null primary key, 
+           contents varchar(100), 
+           user_uid int,
+           pdate date default current_timestamp); 
+           foreign key(user_uid) references users(uid)
+           );
+</code></pre>
+<br>
+
 *2.4 reply 테이블*
 <pre><code>create or replace table reply ( -- 댓글 테이블
            rid int,  -- 댓글 번호
