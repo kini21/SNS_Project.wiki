@@ -47,7 +47,7 @@ flush privileges; </code></pre><br>
 </code></pre>
 <br>
 
-*2.5 Alarm 테이블*
+*2.6 Alarm 테이블*
 <pre><code>create or replace table Alarm (
           aid int,
           to_uid int,
