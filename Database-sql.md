@@ -19,12 +19,12 @@ flush privileges; </code></pre><br>
 <br>
 
 *2.4 reply 테이블*
-<pre><code>create or replace table reply (
-           rid int, 
-           post_pid int, 
-           rp_user_uid int, 
-           contents varchar(50), 
-           rdate date current_timestamp(),
+<pre><code>create or replace table reply ( -- 댓글 테이블
+           rid int,  -- 댓글 번호
+           post_pid int, -- 포스트 번호
+           rp_user_uid int, -- 댓글단유저번호
+           contents varchar(50), -- 댓글컨텐츠
+           rdate date current_timestamp(), -- 날짜
            primary key(rid),
            foreign key(post_pid) references post(pid)
            foreign key(rp_user_uid) references users(uid)
@@ -33,13 +33,13 @@ flush privileges; </code></pre><br>
 <br>
 
 *2.5 message 테이블*
-<pre><code>create or replace table message (
-           mid int,
-           from_uid int,
-           to_uid int,
-           contents varchar(50),
-           date current_timestamp(),
-           check tinyint(1),
+<pre><code>create or replace table message ( -- 쪽지 테이블
+           mid int, -- 쪽지 번호
+           from_uid int, -- from_유저번호
+           to_uid int, -- to_유저번호
+           contents varchar(50), -- 쪽지컨텐츠
+           date current_timestamp(), -- 날짜
+           check tinyint(1), -- 체크
            primary key(mid),
            foreign key(from_uid) references users(uid),
            foreign key(to_uid) references users(uid)
@@ -48,12 +48,12 @@ flush privileges; </code></pre><br>
 <br>
 
 *2.6 Alarm 테이블*
-<pre><code>create or replace table Alarm (
-          aid int,
-          to_uid int,
-          alarm_rid int,
-          division int(5),
-          check tinyint(1),
+<pre><code>create or replace table Alarm ( -- 알림 테이블
+          aid int, -- 알림 번호
+          to_uid int, -- to_유저번호
+          alarm_rid int, -- 댓글번호
+          division int(5), -- 구분
+          check tinyint(1), -- 체크
           aid primary key,
           foreign key(to_uid) references users(uid),
           foreign key(alarm_rid) references reply(rid)
