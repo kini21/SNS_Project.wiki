@@ -40,7 +40,7 @@ flush privileges; </code></pre><br>
 <br>
 *2.3 Post 테이블*
 <pre><code>Create table Post(
-           pid int not null primary key, 
+           pid int primary key, 
            contents varchar(100), 
            user_uid int,
            pdate date current_timestamp(),
