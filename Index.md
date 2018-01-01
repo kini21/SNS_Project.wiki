@@ -1,7 +1,7 @@
 *1. 이름 정하기*
 <pre><code>1.1 데이터베이스 명 : snspro
 1.2 프로젝트 명 : sns_project
-1.3 패키지 명 : com.spro.*</code></pre>
+1.3 패키지 명 : com.sns.*</code></pre>
 
 
 *2. 데이터베이스 설계*
