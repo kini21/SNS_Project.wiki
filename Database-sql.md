@@ -20,7 +20,7 @@ flush privileges; </code></pre><br>
 
 *2.1 Users 테이블*
 <pre><code>create or replace table users( -- 유저 테이블 
-           uid int primary key, -- 유저번호
+           uid int primary key auto_increment, -- 유저번호
            loginid varchar(20), -- 로그인ID
            password varchar(20), -- 비밀번호
            email varchar(20), -- 이메일
