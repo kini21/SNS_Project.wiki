@@ -41,7 +41,7 @@ flush privileges; </code></pre><br>
 
 *2.3 Post 테이블*
 <pre><code>create or replace table post( -- 포스트 테이블
-           pid int primary key, -- 포스트 번호
+           pid int primary key auto_increment, -- 포스트 번호
            contents varchar(100), -- 컨텐츠
            user_uid int, -- 유저번호
            pdate date default current_timestamp, -- 날짜
@@ -61,9 +61,9 @@ flush privileges; </code></pre><br>
 	file_length int(11) null default null,  -- 파일용량
 	file_type varchar(200) null default null,  -- 파일타입
 	del_yn varchar(1) null default null,  -- 삭제유무
-	reg_id varchar(30) null default null,  -- 등록지ID
+	reg_id varchar(30) null default null,  -- 등록자ID
 	reg_date date null default null,  -- 등록일자
-	chg_id varchar(30) null default null,  -- 수정자 ID
+	chg_id varchar(30) null default null,  -- 수정자ID
 	chg_date date null default null,  -- 수정일자
 	primary key(group_key, file_key),
 	foreign key(pid) references post(pid)
