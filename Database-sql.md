@@ -44,7 +44,7 @@ flush privileges; </code></pre><br>
            pid int primary key auto_increment, -- 포스트 번호
            contents varchar(100), -- 컨텐츠
            user_uid int, -- 유저번호
-           pdate date default current_timestamp, -- 날짜
+           pdate datetime default current_timestamp, -- 날짜
            foreign key(user_uid) references users(uid)
            );
 </code></pre>
