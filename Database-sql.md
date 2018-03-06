@@ -86,12 +86,13 @@ flush privileges; </code></pre><br>
 
 *2.5 Message 테이블*
 <pre><code>create or replace table message ( -- 쪽지 테이블
-           mid int, -- 쪽지 번호
+           mid int auto_increment, -- 쪽지 번호
            from_uid int, -- from_유저번호
            to_uid int, -- to_유저번호
-           contents varchar(50), -- 쪽지컨텐츠
+           from_del enum('N','Y') not null default 'N', -- from 삭제여부
+           to_del enum('N','Y') not null default 'N', -- to 삭제여부
+	   contents varchar(50), -- 쪽지컨텐츠
            mdate datetime default current_timestamp, -- 날짜
-           checking tinyint(1), -- 체크
            primary key(mid),
            foreign key(from_uid) references users(uid),
            foreign key(to_uid) references users(uid)
