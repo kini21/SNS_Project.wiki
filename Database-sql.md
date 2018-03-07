@@ -84,6 +84,27 @@ flush privileges; </code></pre><br>
 </code></pre>
 <br>
 
+*2.4.1 reply_file 테이블*
+<pre><code>create or replace table reply_file ( -- 댓글 파일 관리 테이블
+	rid int(10) not null,  -- 댓글 번호
+	group_key varchar(32) not null,  -- 그룹키
+	file_key int(11) unsigned zerofill not null,  -- 파일키
+	file_realname varchar(200) null default null,  -- 실제파일명
+	file_name varchar(200) null default null,  -- 파일명
+	file_path varchar(200) null default null,  -- 파일경로
+	file_length int(11) null default null,  -- 파일용량
+	file_type varchar(200) null default null,  -- 파일타입
+	del_yn varchar(1) null default null,  -- 삭제유무
+	reg_id varchar(30) null default null,  -- 등록자ID
+	reg_date date null default null,  -- 등록일자
+	chg_id varchar(30) null default null,  -- 수정자ID
+	chg_date date null default null,  -- 수정일자
+	primary key(group_key, file_key),
+	foreign key(rid) references reply(rid)
+);
+</code></pre>
+<br>
+
 *2.5 Message 테이블*
 <pre><code>create or replace table message ( -- 쪽지 테이블
            mid int auto_increment, -- 쪽지 번호
