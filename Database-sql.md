@@ -72,7 +72,7 @@ flush privileges; </code></pre><br>
 
 *2.4 reply 테이블*
 <pre><code>create or replace table reply ( -- 댓글 테이블
-           rid int,  -- 댓글 번호
+           rid int auto_increment,  -- 댓글 번호
            post_pid int, -- 포스트 번호
            rp_user_uid int, -- 댓글단유저번호
            contents varchar(50), -- 댓글컨텐츠
