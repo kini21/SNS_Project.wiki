@@ -91,7 +91,7 @@ flush privileges; </code></pre><br>
            to_uid int, -- to_유저번호
            from_del enum('N','Y') not null default 'N', -- from 삭제여부
            to_del enum('N','Y') not null default 'N', -- to 삭제여부
-	   contents varchar(50), -- 쪽지컨텐츠
+	   contents varchar(300), -- 쪽지컨텐츠
            mdate datetime default current_timestamp, -- 날짜
            primary key(mid),
            foreign key(from_uid) references users(uid),
