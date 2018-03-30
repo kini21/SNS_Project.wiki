@@ -22,9 +22,10 @@ flush privileges; </code></pre><br>
 <pre><code>create or replace table users( -- 유저 테이블 
            uid int primary key auto_increment, -- 유저번호
            loginid varchar(20), -- 로그인ID
-           password varchar(20), -- 비밀번호
+           password varchar(60), -- 비밀번호
            email varchar(20), -- 이메일
-           nick varchar(20) -- 닉네임
+           nick varchar(20), -- 닉네임
+           user_del enum('N','Y') not null default 'N' -- 회원탈퇴 여부
            );
 </code></pre>
 <br>
